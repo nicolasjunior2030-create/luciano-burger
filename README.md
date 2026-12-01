@@ -2,6 +2,14 @@
 
 React + TypeScript + Vite + Tailwind CSS + Lucide Icons, com cardápio opcionalmente servido pelo Supabase (PostgreSQL).
 
+## Publicar no GitHub Pages
+
+1. Deixe o repositório público (*Settings → General → Danger Zone → Change visibility*).
+2. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
+3. Vá em *Actions → Publicar site → Run workflow* (ou faça qualquer push na `main`).
+
+Endereço: https://nicolasjunior2030-create.github.io/luciano-burger/
+
 ## Publicar na Netlify
 
 *Add new site → Import an existing project → GitHub* → escolha `luciano-burger`. O `netlify.toml` já define build (`npm run build`), pasta publicada (`dist`) e versão do Node. Cada `git push` publica de novo.
