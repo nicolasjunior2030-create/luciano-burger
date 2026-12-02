@@ -40,31 +40,31 @@ export function CartDrawer() {
         tabIndex={open ? 0 : -1}
         onClick={() => setOpen(false)}
         aria-label="Fechar carrinho"
-        className={`absolute inset-0 bg-black/75 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-ink-950/60 backdrop-blur-[2px] transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
       />
       <aside
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-title"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col border-l border-ink-700 bg-ink-900 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${open ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col border-l border-line bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${open ? 'translate-x-0' : 'translate-x-full'}`}
       >
-        <header className="flex items-center justify-between border-b border-ink-700 px-5 py-4">
+        <header className="flex items-center justify-between border-b border-line px-5 py-4">
           <div>
-            <h2 id="cart-title" className="display text-[38px] text-paper">Seu pedido</h2>
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-paper-mute">{count} {count === 1 ? 'item' : 'itens'}</p>
+            <h2 id="cart-title" className="display text-[38px] text-ink-950">Seu pedido</h2>
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-ink-950/50">{count} {count === 1 ? 'item' : 'itens'}</p>
           </div>
-          <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center border border-ink-600 text-paper hover:border-paper" aria-label="Fechar carrinho" tabIndex={open ? 0 : -1}>
+          <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-line-strong text-ink-950 hover:border-ink-950" aria-label="Fechar carrinho" tabIndex={open ? 0 : -1}>
             <X className="h-5 w-5" />
           </button>
         </header>
 
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-            <span className="grid h-20 w-20 place-items-center border border-ink-700">
-              <ShoppingBag className="h-9 w-9 text-paper-mute" />
+            <span className="grid h-20 w-20 place-items-center rounded-full border border-line">
+              <ShoppingBag className="h-9 w-9 text-ink-950/50" />
             </span>
-            <p className="display text-4xl text-paper">Pedido vazio</p>
-            <p className="text-sm text-paper-dim">Escolha seus lanches no cardápio e eles aparecem aqui.</p>
+            <p className="display text-4xl text-ink-950">Pedido vazio</p>
+            <p className="text-sm text-ink-950/65">Escolha seus lanches no cardápio e eles aparecem aqui.</p>
             <a href="#cardapio" onClick={() => setOpen(false)} className="btn-mustard mt-2" tabIndex={open ? 0 : -1}>Ver cardápio</a>
           </div>
         ) : (
@@ -72,22 +72,22 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               <ul className="">
                 {lines.map((l) => (
-                  <li key={l.key} className="flex gap-3 border-b border-ink-700 py-4" style={{ animation: 'fadeIn .3s ease' }}>
+                  <li key={l.key} className="flex gap-3 border-b border-line py-4" style={{ animation: 'fadeIn .3s ease' }}>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="font-bold uppercase leading-tight tracking-wide text-paper">
+                        <p className="font-bold uppercase leading-tight tracking-wide text-ink-950">
                           {l.name}
-                          {l.option && <span className="font-semibold normal-case tracking-normal text-paper-mute"> · {l.option}</span>}
+                          {l.option && <span className="font-semibold normal-case tracking-normal text-ink-950/50"> · {l.option}</span>}
                         </p>
-                        <button onClick={() => remove(l.key)} className="-mr-1 -mt-1 grid h-8 w-8 shrink-0 place-items-center text-paper-mute hover:text-mustard" aria-label={`Remover ${l.name}`} tabIndex={open ? 0 : -1}>
+                        <button onClick={() => remove(l.key)} className="-mr-1 -mt-1 grid h-8 w-8 shrink-0 place-items-center text-ink-950/50 hover:text-brasa" aria-label={`Remover ${l.name}`} tabIndex={open ? 0 : -1}>
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      {l.extras.length > 0 && <p className="mt-1 text-xs text-paper-dim">+ {l.extras.join(', ')}</p>}
-                      {l.note && <p className="mt-1 text-xs italic text-paper-mute">“{l.note}”</p>}
+                      {l.extras.length > 0 && <p className="mt-1 text-xs text-ink-950/65">+ {l.extras.join(', ')}</p>}
+                      {l.note && <p className="mt-1 text-xs italic text-ink-950/50">“{l.note}”</p>}
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <QtyStepper size="sm" value={l.qty} onDec={() => dec(l.key)} onInc={() => inc(l.key)} label={l.name} />
-                        <span className={`text-sm font-extrabold ${l.unitPrice === null ? 'text-paper-mute' : 'text-mustard'}`}>
+                        <span className={`text-sm font-extrabold ${l.unitPrice === null ? 'text-ink-950/50' : 'text-brasa'}`}>
                           {l.unitPrice === null ? 'Consultar' : formatPrice(l.unitPrice * l.qty)}
                         </span>
                       </div>
@@ -95,21 +95,21 @@ export function CartDrawer() {
                   </li>
                 ))}
               </ul>
-              <button onClick={clear} className="mt-3 text-xs font-bold text-paper-mute underline-offset-4 hover:text-paper hover:underline" tabIndex={open ? 0 : -1}>
+              <button onClick={clear} className="mt-3 text-xs font-bold text-ink-950/50 underline-offset-4 hover:text-ink-950 hover:underline" tabIndex={open ? 0 : -1}>
                 Esvaziar pedido
               </button>
 
               <div className="mt-6 ">
-                <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-paper-mute">Dados do pedido</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-ink-950/50">Dados do pedido</p>
                 <input className="input" placeholder="Seu nome (opcional)" value={info.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" tabIndex={open ? 0 : -1} />
-                <div className="grid grid-cols-2 border border-ink-600">
+                <div className="grid grid-cols-2 overflow-hidden rounded-full border border-line-strong">
                   {(['entrega', 'retirada'] as const).map((m) => (
                     <button
                       key={m}
                       onClick={() => set('mode', m)}
                       aria-pressed={info.mode === m}
                       tabIndex={open ? 0 : -1}
-                      className={`h-11 text-[13px] font-bold uppercase tracking-[.12em] transition-colors ${info.mode === m ? 'bg-mustard text-ink-950' : 'text-paper-dim hover:text-paper'}`}
+                      className={`h-11 rounded-full text-[13px] font-bold uppercase tracking-[.12em] transition-colors ${info.mode === m ? 'bg-ink-950 text-paper' : 'text-ink-950/65 hover:text-ink-950'}`}
                     >
                       {m === 'entrega' ? 'Entrega' : 'Retirada'}
                     </button>
@@ -122,22 +122,22 @@ export function CartDrawer() {
               </div>
             </div>
 
-            <footer className="border-t border-ink-700 bg-ink-900 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+            <footer className="border-t border-line bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
               <dl className="space-y-1.5 text-sm">
-                <div className="flex justify-between text-paper-dim">
+                <div className="flex justify-between text-ink-950/65">
                   <dt>Subtotal</dt>
-                  <dd className="font-semibold text-paper">{formatPrice(subtotal)}</dd>
+                  <dd className="font-semibold text-ink-950">{formatPrice(subtotal)}</dd>
                 </div>
                 <div className="flex items-end justify-between pt-1">
-                  <dt className="display text-3xl text-paper">Total</dt>
+                  <dt className="display text-3xl text-ink-950">Total</dt>
                   <dd className="text-right">
-                    <span key={subtotal} className="animate-bump display block text-4xl text-mustard">{formatPrice(subtotal)}</span>
-                    {pendingCount > 0 && <span className="block text-[11px] text-paper-mute">+ {pendingCount} {pendingCount === 1 ? 'item' : 'itens'} com valor a confirmar</span>}
+                    <span key={subtotal} className="animate-bump display block text-4xl text-brasa">{formatPrice(subtotal)}</span>
+                    {pendingCount > 0 && <span className="block text-[11px] text-ink-950/50">+ {pendingCount} {pendingCount === 1 ? 'item' : 'itens'} com valor a confirmar</span>}
                   </dd>
                 </div>
               </dl>
               {!configured && (
-                <p className="mt-3 flex items-center gap-2 border border-mustard/40 px-3 py-2 text-xs text-mustard">
+                <p className="mt-3 flex items-center gap-2 rounded-xl border border-brasa/30 px-3 py-2 text-xs text-brasa">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   Envio pelo WhatsApp disponível em breve.
                 </p>

@@ -44,39 +44,39 @@ export function ProductModal({ product, extras, onClose }: { product: Product | 
     onClose();
   };
 
-  const sectionTitle = 'mb-3 text-[11px] font-semibold uppercase tracking-[.22em] text-paper-mute';
+  const sectionTitle = 'mb-3 text-[11px] font-semibold uppercase tracking-[.22em] text-ink-950/50';
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button className="absolute inset-0 bg-black/75" style={{ animation: 'fadeIn .2s ease' }} onClick={onClose} aria-label="Fechar" />
-      <div className="relative flex max-h-[92svh] w-full max-w-xl flex-col border border-ink-700 bg-ink-900 shadow-2xl" style={{ animation: 'sheetUp .3s ease' }}>
-        <div className="flex items-start justify-between gap-4 border-b border-ink-700 p-5 sm:p-7">
+      <button className="absolute inset-0 bg-ink-950/60 backdrop-blur-[2px]" style={{ animation: 'fadeIn .2s ease' }} onClick={onClose} aria-label="Fechar" />
+      <div className="relative flex max-h-[92svh] w-full max-w-xl flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl sm:rounded-[28px]" style={{ animation: 'sheetUp .3s ease' }}>
+        <div className="flex items-start justify-between gap-4 border-b border-line p-5 sm:p-7">
           <div>
-            <h3 id="modal-title" className="display text-[40px] text-paper sm:text-5xl">{product.name}</h3>
-            <p className="mt-2 leading-relaxed text-paper-dim">{product.description}</p>
+            <h3 id="modal-title" className="display text-[40px] text-ink-950 sm:text-5xl">{product.name}</h3>
+            <p className="mt-2 leading-relaxed text-ink-950/65">{product.description}</p>
           </div>
-          <button onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center border border-ink-600 text-paper hover:border-paper" aria-label="Fechar">
+          <button onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong text-ink-950 hover:border-ink-950" aria-label="Fechar">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="overflow-y-auto overscroll-contain p-5 sm:p-7">
-          {img && <img src={img} alt={product.name} className="mb-6 aspect-[16/9] w-full object-cover" />}
+          {img && <img src={img} alt={product.name} className="mb-6 aspect-[16/9] w-full rounded-2xl object-cover" />}
 
           {product.options?.length ? (
             <fieldset className="mb-7">
               <legend className={sectionTitle}>Escolha uma opção</legend>
-              <div className="border-t border-ink-700">
+              <div className="border-t border-line">
                 {product.options.map((o, i) => (
-                  <label key={o.label} className="flex min-h-[56px] cursor-pointer items-center justify-between border-b border-ink-700">
+                  <label key={o.label} className="flex min-h-[56px] cursor-pointer items-center justify-between border-b border-line">
                     <span className="flex items-center gap-3">
                       <input type="radio" name="opt" className="sr-only" checked={i === option} onChange={() => setOption(i)} />
-                      <span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${i === option ? 'border-mustard' : 'border-ink-600'}`}>
-                        {i === option && <span className="h-2.5 w-2.5 rounded-full bg-mustard" />}
+                      <span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${i === option ? 'border-ink-950' : 'border-line-strong'}`}>
+                        {i === option && <span className="h-2.5 w-2.5 rounded-full bg-ink-950" />}
                       </span>
-                      <span className={`font-semibold ${i === option ? 'text-paper' : 'text-paper-dim'}`}>{o.label}</span>
+                      <span className={`font-semibold ${i === option ? 'text-ink-950' : 'text-ink-950/65'}`}>{o.label}</span>
                     </span>
-                    <span className="font-bold text-mustard">{o.price === null ? 'Consultar' : formatPrice(o.price)}</span>
+                    <span className="font-bold text-brasa">{o.price === null ? 'Consultar' : formatPrice(o.price)}</span>
                   </label>
                 ))}
               </div>
@@ -86,15 +86,15 @@ export function ProductModal({ product, extras, onClose }: { product: Product | 
           {customizable && (
             <fieldset className="mb-7">
               <legend className={sectionTitle}>Adicionais · opcional · valor a consultar</legend>
-              <div className="grid gap-x-6 border-t border-ink-700 sm:grid-cols-2">
+              <div className="grid gap-x-6 border-t border-line sm:grid-cols-2">
                 {extras.map((e) => {
                   const on = chosen.includes(e.name);
                   return (
-                    <button type="button" key={e.id} onClick={() => toggle(e.name)} aria-pressed={on} className="flex min-h-[50px] items-center gap-3 border-b border-ink-700 text-left text-[15px]">
-                      <span className={`grid h-5 w-5 shrink-0 place-items-center border-2 transition-colors ${on ? 'border-mustard bg-mustard' : 'border-ink-600'}`}>
-                        {on && <Check className="h-3.5 w-3.5 text-ink-950" strokeWidth={3.5} />}
+                    <button type="button" key={e.id} onClick={() => toggle(e.name)} aria-pressed={on} className="flex min-h-[50px] items-center gap-3 border-b border-line text-left text-[15px]">
+                      <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 transition-colors ${on ? 'border-ink-950 bg-ink-950' : 'border-line-strong'}`}>
+                        {on && <Check className="h-3.5 w-3.5 text-mustard" strokeWidth={3.5} />}
                       </span>
-                      <span className={on ? 'text-paper' : 'text-paper-dim'}>{e.name}</span>
+                      <span className={on ? 'text-ink-950' : 'text-ink-950/65'}>{e.name}</span>
                     </button>
                   );
                 })}
@@ -110,7 +110,7 @@ export function ProductModal({ product, extras, onClose }: { product: Product | 
           )}
         </div>
 
-        <div className="flex items-center gap-3 border-t border-ink-700 p-4 sm:px-7">
+        <div className="flex items-center gap-3 border-t border-line p-4 sm:px-7">
           <QtyStepper value={qty} onDec={() => setQty((q) => Math.max(1, q - 1))} onInc={() => setQty((q) => Math.min(99, q + 1))} label={product.name} />
           <button onClick={confirm} className="btn-mustard flex-1 justify-between">
             <span>Adicionar</span>

@@ -12,17 +12,17 @@ function PriceTag({ p }: { p: Product }) {
       <span className="flex flex-col items-end gap-0.5 text-right">
         {p.options.map((o) => (
           <span key={o.label} className="whitespace-nowrap text-sm">
-            <span className="text-paper-mute">{o.label}</span>{' '}
-            <span className="font-bold text-mustard">{o.price === null ? 'consultar' : formatPrice(o.price)}</span>
+            <span className="text-ink-950/50">{o.label}</span>{' '}
+            <span className="font-bold text-brasa">{o.price === null ? 'consultar' : formatPrice(o.price)}</span>
           </span>
         ))}
       </span>
     );
   }
   return p.price === null ? (
-    <span className="whitespace-nowrap text-[12px] font-semibold uppercase tracking-[.14em] text-paper-mute">Consultar</span>
+    <span className="whitespace-nowrap text-[12px] font-semibold uppercase tracking-[.14em] text-ink-950/45">Consultar</span>
   ) : (
-    <span className="whitespace-nowrap font-bold text-mustard">{formatPrice(p.price)}</span>
+    <span className="whitespace-nowrap font-bold text-brasa">{formatPrice(p.price)}</span>
   );
 }
 
@@ -30,20 +30,20 @@ function PriceTag({ p }: { p: Product }) {
 export function MenuItem({ product, onSelect }: { product: Product; onSelect: (p: Product) => void }) {
   const img = asset(product.image);
   return (
-    <li className="border-b border-ink-700">
+    <li className="border-b border-line">
       <button onClick={() => onSelect(product)} className="group flex w-full gap-4 py-5 text-left" aria-label={`${product.name} — adicionar ao pedido`}>
-        {img && <img src={img} alt="" loading="lazy" className="h-20 w-20 shrink-0 object-cover sm:h-24 sm:w-24" />}
+        {img && <img src={img} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24" />}
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-3">
-            <span className="display text-[25px] text-paper transition-colors group-hover:text-mustard sm:text-[27px]">{product.name}</span>
-            <span className="mb-1.5 hidden flex-1 border-b border-dotted border-ink-600 sm:block" aria-hidden="true" />
+            <span className="display text-[25px] text-ink-950 transition-colors group-hover:text-brasa sm:text-[27px]">{product.name}</span>
+            <span className="mb-1.5 hidden flex-1 border-b border-dotted border-line-strong sm:block" aria-hidden="true" />
             <span className="ml-auto self-start sm:ml-0 sm:self-auto">
               <PriceTag p={product} />
             </span>
           </span>
-          <span className="mt-1.5 block max-w-[52ch] text-[15px] leading-relaxed text-paper-dim">{product.description}</span>
+          <span className="mt-1.5 block max-w-[52ch] text-[15px] leading-relaxed text-ink-950/60">{product.description}</span>
         </span>
-        <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center border border-ink-600 text-paper transition-colors group-hover:border-mustard group-hover:bg-mustard group-hover:text-ink-950" aria-hidden="true">
+        <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong text-ink-950 transition-all duration-300 group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-mustard" aria-hidden="true">
           <Plus className="h-4 w-4" />
         </span>
       </button>

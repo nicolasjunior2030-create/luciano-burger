@@ -11,16 +11,14 @@ export function MenuSection({ products, onSelect }: { products: Product[]; onSel
   const [filter, setFilter] = useState<Filter>('todos');
   const [query, setQuery] = useState('');
 
-  // Links "#cat-..." (faixa do topo) mostram o cardápio completo para a âncora existir
+  // Atalhos de categoria (topo, cabeçalho e rodapé) filtram o cardápio
   useEffect(() => {
-    const onHash = () => {
-      if (location.hash.startsWith('#cat-')) {
-        setFilter('todos');
-        setQuery('');
-      }
+    const onCat = (e: Event) => {
+      setFilter((e as CustomEvent<CategoryId>).detail);
+      setQuery('');
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('lb:category', onCat);
+    return () => window.removeEventListener('lb:category', onCat);
   }, []);
 
   const q = normalize(query.trim());
@@ -32,27 +30,28 @@ export function MenuSection({ products, onSelect }: { products: Product[]; onSel
   const tabs: { id: Filter; label: string }[] = [{ id: 'todos', label: 'Tudo' }, ...CATEGORIES.filter((c) => products.some((p) => p.category === c.id))];
 
   return (
-    <section id="cardapio" className="pt-20 sm:pt-28" aria-labelledby="cardapio-title">
+    <section id="cardapio" className="bg-cream pt-16 sm:pt-24" aria-labelledby="cardapio-title">
       <div className="container-x">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="label">Cardápio</p>
-            <h2 id="cardapio-title" className="display mt-4 text-[clamp(64px,11vw,128px)] text-paper">
-              O que vai <span className="text-mustard">ser hoje?</span>
+            <p className="label text-brasa">Cardápio completo</p>
+            <h2 id="cardapio-title" className="display mt-4 text-[clamp(60px,10vw,124px)] text-ink-950">
+              O que vai <span className="text-mustard-dark">ser hoje?</span>
             </h2>
           </div>
           <label className="relative block w-full lg:max-w-[340px]">
             <span className="sr-only">Buscar no cardápio</span>
-            <Search className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-paper-mute" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-950/40" />
             <input
+              id="busca"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar lanche ou ingrediente"
-              className="w-full border-0 border-b border-ink-600 bg-transparent py-3 pl-8 pr-10 text-base text-paper outline-none placeholder:text-paper-mute focus:border-mustard"
+              className="w-full rounded-full border border-line-strong bg-white py-3.5 pl-12 pr-11 text-base text-ink-950 outline-none transition-colors placeholder:text-ink-950/40 focus:border-ink-950"
             />
             {query && (
-              <button onClick={() => setQuery('')} className="absolute right-0 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center text-paper-mute hover:text-paper" aria-label="Limpar busca">
+              <button onClick={() => setQuery('')} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-ink-950/50 hover:bg-cream-2 hover:text-ink-950" aria-label="Limpar busca">
                 <X className="h-4 w-4" />
               </button>
             )}
@@ -61,7 +60,7 @@ export function MenuSection({ products, onSelect }: { products: Product[]; onSel
       </div>
 
       {/* Abas fixas */}
-      <div className="sticky top-16 z-30 mt-10 border-y border-ink-700 bg-ink-950">
+      <div className="sticky top-16 z-30 mt-10 border-y border-line bg-cream/95 backdrop-blur">
         <div className="container-x">
           <div role="tablist" aria-label="Categorias" className="-mx-5 flex overflow-x-auto px-5 no-scrollbar sm:mx-0 sm:px-0">
             {tabs.map((t) => {
@@ -75,10 +74,10 @@ export function MenuSection({ products, onSelect }: { products: Product[]; onSel
                     setFilter(t.id);
                     document.getElementById('cardapio-lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className={`relative h-14 shrink-0 px-4 text-[13px] font-semibold uppercase tracking-[.14em] transition-colors first:pl-0 ${active ? 'text-mustard' : 'text-paper-dim hover:text-paper'}`}
+                  className={`relative h-14 shrink-0 px-4 text-[13px] font-semibold uppercase tracking-[.14em] transition-colors first:pl-0 ${active ? 'text-ink-950' : 'text-ink-950/50 hover:text-ink-950'}`}
                 >
                   {t.label}
-                  {active && <span className={`absolute bottom-0 right-4 h-[3px] bg-mustard ${t.id === 'todos' ? 'left-0' : 'left-4'}`} />}
+                  {active && <span className={`absolute bottom-0 right-4 h-[3px] bg-mustard-dark ${t.id === 'todos' ? 'left-0' : 'left-4'}`} />}
                 </button>
               );
             })}
@@ -86,23 +85,23 @@ export function MenuSection({ products, onSelect }: { products: Product[]; onSel
         </div>
       </div>
 
-      <div id="cardapio-lista" className="container-x scroll-mt-[130px] pb-8 pt-4">
+      <div id="cardapio-lista" className="container-x scroll-mt-[130px] pb-16 pt-4 sm:pb-24">
         {groups.length === 0 && (
           <div className="py-20 text-center">
-            <p className="display text-4xl text-paper">Nada encontrado</p>
-            <p className="mt-3 text-paper-dim">Tente outro nome ou ingrediente.</p>
-            <button onClick={() => { setQuery(''); setFilter('todos'); }} className="btn-line mt-8">Ver cardápio completo</button>
+            <p className="display text-4xl text-ink-950">Nada encontrado</p>
+            <p className="mt-3 text-ink-950/60">Tente outro nome ou ingrediente.</p>
+            <button onClick={() => { setQuery(''); setFilter('todos'); }} className="btn-line-dark mt-8">Ver cardápio completo</button>
           </div>
         )}
 
         {groups.map((g) => (
           <div key={g.id} id={`cat-${g.id}`} className="scroll-mt-[130px] pt-12">
-            <div className="flex items-end justify-between gap-4 border-b-2 border-paper pb-3">
-              <h3 className="display text-[44px] text-paper sm:text-[56px]">{g.label}</h3>
-              <span className="label pb-2">{g.items.length} {g.items.length === 1 ? 'item' : 'itens'}</span>
+            <div className="flex items-end justify-between gap-4 border-b-2 border-ink-950 pb-3">
+              <h3 className="display text-[44px] text-ink-950 sm:text-[56px]">{g.label}</h3>
+              <span className="label pb-2 text-ink-950/50">{g.items.length} {g.items.length === 1 ? 'item' : 'itens'}</span>
             </div>
             {g.id === 'adicionais' && (
-              <p className="mt-4 max-w-2xl text-[15px] text-paper-dim">Escolha os adicionais ao montar seu lanche ou peça avulso. Valores confirmados no atendimento.</p>
+              <p className="mt-4 max-w-2xl text-[15px] text-ink-950/60">Escolha os adicionais ao montar seu lanche ou peça avulso. Valores confirmados no atendimento.</p>
             )}
             <ul className="grid gap-x-14 lg:grid-cols-2">
               {g.items.map((p) => (
@@ -112,7 +111,7 @@ export function MenuSection({ products, onSelect }: { products: Product[]; onSel
           </div>
         ))}
 
-        <p className="mt-12 text-sm text-paper-mute">Itens marcados como “Consultar” têm o valor confirmado no atendimento pelo WhatsApp.</p>
+        <p className="mt-12 text-sm text-ink-950/50">Itens marcados como “Consultar” têm o valor confirmado no atendimento pelo WhatsApp.</p>
       </div>
     </section>
   );
